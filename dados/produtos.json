@@ -1,0 +1,132 @@
+[
+  {
+    "id": "perfume-midnight-blue",
+    "status": "publicado",
+    "destaque": true,
+    "nome": "Perfume Midnight Blue Gota Brasil 100 ml",
+    "categoria": "perfumes",
+    "resumo": "Eau de Parfum da Gota Brasil, em frasco de 100 ml.",
+    "conferir": [
+      "Marca Gota Brasil e volume de 100 ml nas fotos do anúncio",
+      "Reputação do vendedor",
+      "Prazo de entrega e de devolução"
+    ],
+    "linkAfiliado": "https://meli.la/2bCSnKm",
+    "preco": 84.9,
+    "precoAnterior": null,
+    "descontoConfirmado": false,
+    "precoVerificadoEm": "2026-12-28",
+    "ilustracao": "perfume-azul",
+    "adicionadoEm": "2026-12-28",
+    "palavras": [
+      "eau de parfum",
+      "edp"
+    ],
+    "foto": null,
+    "usarIlustracao": true
+  },
+  {
+    "id": "perfume-club-de-nuit",
+    "status": "publicado",
+    "destaque": true,
+    "nome": "Perfume Armaf Club de Nuit Intense Man 105 ml",
+    "categoria": "perfumes",
+    "resumo": "Eau de Toilette (EDT) da Armaf, versão Intense Man, em frasco de 105 ml.",
+    "conferir": [
+      "Versão Intense Man, EDT, 105 ml: a linha Club de Nuit tem outras",
+      "Lacre da caixa e reputação do vendedor",
+      "Prazo de entrega e de devolução"
+    ],
+    "linkAfiliado": "https://meli.la/2gR1iqW",
+    "preco": 230.3,
+    "precoAnterior": null,
+    "descontoConfirmado": false,
+    "precoVerificadoEm": "2026-12-28",
+    "ilustracao": "perfume-escuro",
+    "adicionadoEm": "2026-12-28",
+    "palavras": [
+      "eau de toilette",
+      "masculino"
+    ],
+    "foto": null,
+    "usarIlustracao": true
+  },
+  {
+    "id": "monitor-led-19-polegadas",
+    "status": "publicado",
+    "destaque": true,
+    "nome": "Monitor LED 19 polegadas HDMI e VGA",
+    "categoria": "tecnologia",
+    "resumo": "Tela de 19 polegadas com resolução de 1440 × 900 e entradas HDMI e VGA.",
+    "conferir": [
+      "Se o seu computador tem saída HDMI ou VGA",
+      "Quais cabos vêm na caixa",
+      "Produto novo ou recondicionado, e tempo de garantia"
+    ],
+    "linkAfiliado": "https://meli.la/1o8UJj7",
+    "preco": 261.45,
+    "precoAnterior": null,
+    "descontoConfirmado": false,
+    "precoVerificadoEm": "2026-12-28",
+    "ilustracao": "monitor",
+    "adicionadoEm": "2026-12-28",
+    "palavras": [
+      "tela",
+      "1440x900"
+    ],
+    "foto": null,
+    "usarIlustracao": true
+  },
+  {
+    "id": "oculos-de-sol",
+    "status": "publicado",
+    "destaque": false,
+    "nome": "Óculos de sol quadrado preto fosco UV400",
+    "categoria": "moda",
+    "resumo": "Armação quadrada em preto fosco e lentes com proteção UV400, segundo o anúncio.",
+    "conferir": [
+      "Proteção UV400 declarada no anúncio",
+      "Largura da armação e altura da lente, comparando com um óculos que já serve em você",
+      "Reputação do vendedor e prazo de devolução"
+    ],
+    "linkAfiliado": "https://meli.la/2US37Ls",
+    "preco": 46.76,
+    "precoAnterior": null,
+    "descontoConfirmado": false,
+    "precoVerificadoEm": "2026-12-28",
+    "ilustracao": "oculos",
+    "adicionadoEm": "2026-12-28",
+    "palavras": [
+      "preto",
+      "quadrado"
+    ],
+    "foto": null,
+    "usarIlustracao": true
+  },
+  {
+    "id": "mochila-para-notebook",
+    "status": "publicado",
+    "destaque": false,
+    "nome": "Mochila executiva para notebook",
+    "categoria": "acessorios",
+    "resumo": "Modelo executivo com lugar para o notebook. Meça o seu antes: as polegadas são da tela, não da carcaça.",
+    "conferir": [
+      "Medidas internas do compartimento do notebook",
+      "Se o anúncio diz impermeável ou só resistente a respingos",
+      "Capacidade em litros e garantia do zíper e das alças"
+    ],
+    "linkAfiliado": "https://meli.la/2it2Dak",
+    "preco": 78.99,
+    "precoAnterior": null,
+    "descontoConfirmado": false,
+    "precoVerificadoEm": "2026-12-28",
+    "ilustracao": "mochila",
+    "adicionadoEm": "2026-12-28",
+    "palavras": [
+      "bolsa",
+      "trabalho"
+    ],
+    "foto": null,
+    "usarIlustracao": true
+  }
+]

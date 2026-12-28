@@ -1,0 +1,39 @@
+{
+  "nome": "Achados do Thomás",
+  "url": "https://thomas4332.github.io/achados-do-thomas/",
+  "descricao": "Vitrine de produtos do Mercado Livre escolhidos pelo Thomás, com a data em que cada preço foi conferido.",
+  "avisoComissao": "Posso receber comissão pelas compras feitas através dos links deste site.",
+  "contato": {
+    "whatsapp": "",
+    "instagram": "",
+    "mercadoLivre": "https://www.mercadolivre.com.br/social/tro252003"
+  },
+  "validadePrecoDias": 7,
+  "categorias": [
+    {
+      "id": "perfumes",
+      "nome": "Perfumes",
+      "descricao": "Perfumes separados pelo Thomás no Mercado Livre, com o que conferir antes de comprar."
+    },
+    {
+      "id": "tecnologia",
+      "nome": "Tecnologia",
+      "descricao": "Monitores e outros itens de tecnologia separados pelo Thomás no Mercado Livre."
+    },
+    {
+      "id": "moda",
+      "nome": "Moda",
+      "descricao": "Peças e itens de moda separados pelo Thomás no Mercado Livre."
+    },
+    {
+      "id": "acessorios",
+      "nome": "Acessórios",
+      "descricao": "Mochilas, bolsas e outros acessórios separados pelo Thomás no Mercado Livre."
+    },
+    {
+      "id": "casa",
+      "nome": "Casa",
+      "descricao": "Itens para casa separados pelo Thomás no Mercado Livre."
+    }
+  ]
+}

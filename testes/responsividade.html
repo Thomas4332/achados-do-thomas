@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Teste de responsividade</title>
+<style>body{font:16px/1.5 system-ui;margin:2rem}td,th{padding:.3rem .8rem;border:1px solid #bbb;text-align:left}.ruim{background:#fdd}iframe{position:absolute;left:-9999px;border:0;height:900px}</style>
+<h1>Teste de responsividade</h1><p id="r">Testando…</p>
+<table><thead><tr><th>Página<th>Largura<th>Resultado</thead><tbody id="t"></tbody></table>
+<script>
+// Abre cada página em cada largura e procura rolagem lateral, texto cortado, alvos de toque pequenos e imagens quebradas.
+(async () => {
+  const doc = async (u) => new DOMParser().parseFromString(await (await fetch(u)).text(), 'text/html');
+  const casa = (await fetch('/')).url;
+  const paginas = new Set([casa]);
+  for (const a of (await doc(casa)).querySelectorAll('a[href]')) { const u = new URL(a.getAttribute('href'), casa); if (u.origin === location.origin) paginas.add(u.origin + u.pathname); }
+  paginas.add(casa + 'pagina-que-nao-existe');
+  let falhas = 0, total = 0;
+  for (const p of paginas) for (const w of [320, 360, 390, 768, 1024, 1366, 1920]) {
+    const f = document.createElement('iframe'); f.style.width = w + 'px'; f.src = p; document.body.append(f);
+    await new Promise((ok) => { f.onload = ok; });
+    const d = f.contentDocument, x = f.contentWindow, ruins = [];
+    await d.fonts.ready;
+    d.getAnimations().forEach((a) => a.finish());
+    if (d.documentElement.scrollWidth > w) ruins.push('rolagem lateral');
+    for (const e of d.querySelectorAll('a[href],button,select,input')) {
+      if (e.closest('[aria-hidden],.so-leitor,.pular') || !e.offsetParent) continue;
+      const alvo = e.type === 'checkbox' ? e.closest('label') : e, r = alvo.getBoundingClientRect();
+      const emLinha = x.getComputedStyle(e).display === 'inline';
+      if (r.height < 43.5 && !emLinha) ruins.push('alvo pequeno: ' + (e.textContent.trim() || e.id));
+      if (r.right > w + 1 && !e.closest('.varal,.categorias')) ruins.push('fora da tela: ' + e.textContent.trim());
+    }
+    for (const e of d.querySelectorAll('h1,h2,h3,.botao,.etiqueta')) if (e.offsetParent && x.getComputedStyle(e).overflow !== 'hidden' && e.scrollWidth > e.clientWidth + 1 && e.clientWidth) ruins.push('texto estourando: ' + e.textContent.trim());
+    for (const i of d.images) { i.loading = 'eager'; await i.decode().catch(() => ruins.push('imagem quebrada: ' + i.src)); }
+    total++; if (ruins.length) falhas++;
+    const tr = document.createElement('tr'); if (ruins.length) tr.className = 'ruim';
+    for (const c of [new URL(p).pathname, w, ruins.join('; ') || 'ok']) { const td = document.createElement('td'); td.textContent = c; tr.append(td); }
+    t.append(tr); f.remove();
+  }
+  r.textContent = `Fim: ${total} combinações, ${falhas} com problema.`;
+})();
+</script></html>

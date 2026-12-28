@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thomas4332.github.io/achados-do-thomas/sitemap.xml
