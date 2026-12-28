@@ -150,7 +150,7 @@ ${ordenarPadrao(lista).map((p) => cartao(p)).join('\n')}
 
   const marca = `<svg class="marca-ficha" viewBox="0 0 40 52" aria-hidden="true"><path fill="var(--barbante)" d="M18.5 0h3v13h-3z"/><path fill="var(--manila)" fill-rule="evenodd" d="M11 7h18l9 10v35H2V17zM20 11.5a4 4 0 1 0 0 8 4 4 0 1 0 0-8z"/><path fill="var(--tinta)" d="M10 25h20v5h-7.300v16h-5.400V30H10z"/></svg>`;
 
-  // Contatos só aparecem no site público quando preenchidos; na prévia, os vazios ficam marcados.
+  // Só aparece o contato que estiver preenchido.
   const { whatsapp, instagram, mercadoLivre } = site.contato || {};
   const icone = (n) => readFileSync(join(origem, 'contato', `${n}.svg`), 'utf8').trim();
   const telefone = (n) => n.replace(/^55(\d\d)(\d{4,5})(\d{4})$/, '($1) $2-$3');
@@ -159,10 +159,9 @@ ${ordenarPadrao(lista).map((p) => cartao(p)).join('\n')}
     ['WhatsApp', whatsapp && `https://wa.me/${whatsapp}?text=${encodeURIComponent(`Oi! Vim pelo site ${site.nome}.`)}`, 'noopener', () => [icone('whatsapp'), telefone(whatsapp)]],
     ['Instagram', instagram, 'noopener me', () => [icone('instagram'), arroba(instagram)]],
     ['Perfil no Mercado Livre', mercadoLivre, 'sponsored noopener', () => [icone('mercadolivre'), 'Meus produtos indicados']],
-  ].filter(([, u]) => u || previa);
-  const contato = canais.length ? `<div class="contato"><h2>Fale comigo</h2>
-${canais.map(([nome, u, rel, extra]) => u ? `<a class="canal" href="${esc(u)}" target="_blank" rel="${rel}">${extra()[0]}<span><strong>${nome}</strong> ${esc(extra()[1])}</span></a>` : `<button class="botao" type="button" disabled>${nome}</button>`).join('\n')}
-${canais.some(([, u]) => !u) ? '<p class="falta">Os tracejados aguardam o seu endereço e não vão para o site público.</p>' : ''}
+  ].filter(([, u]) => u);
+  const contato = canais.length ? `<div class="contato"><h2>${whatsapp || instagram ? 'Fale comigo' : 'Mais indicações'}</h2>
+${canais.map(([nome, u, rel, extra]) => `<a class="canal" href="${esc(u)}" target="_blank" rel="${rel}">${extra()[0]}<span><strong>${nome}</strong> ${esc(extra()[1])}</span></a>`).join('\n')}
 </div>` : '';
 
   const pagina = ({ caminho, titulo, descricao, corpo, imagem: img, indexar = true, dados = [], tipo = 'website', classe = '', inicio = false }) => {

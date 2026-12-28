@@ -157,7 +157,10 @@ test('contatos: vazios somem do site público, preenchidos saem certos', () => {
   };
   const vazio = { whatsapp: '', instagram: '', mercadoLivre: '' };
   assert.doesNotMatch(com(vazio), /Fale comigo/);
-  assert.match(com(vazio, true), /disabled>WhatsApp/);
+  assert.doesNotMatch(com(vazio, true), /Fale comigo/);
+  const soMl = com({ ...vazio, mercadoLivre: 'https://www.mercadolivre.com.br/social/exemplo' });
+  assert.match(soMl, /Mais indicações/);
+  assert.doesNotMatch(soMl, /Fale comigo|instagram\.com|wa\.me\/\d/);
   const perfil = 'https://www.mercadolivre.com.br/social/exemplo?matt_tool=1&x=2';
   const h = com({ whatsapp: '5500999990000', instagram: 'https://www.instagram.com/exemplo/', mercadoLivre: perfil });
   assert.match(h, /https:\/\/wa\.me\/5500999990000\?text=Oi!/);
