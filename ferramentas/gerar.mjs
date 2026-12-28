@@ -233,6 +233,7 @@ ${contato}
 <h1>Ofertas do Mercado Livre, escolhidas a dedo.</h1>
 <p>Eu separo os produtos e anoto o preço com o dia em que conferi. Você escolhe aqui e compra direto lá.</p>
 ${visiveis.length ? `<a class="botao manila" href="#catalogo">${visiveis.length === 1 ? 'Ver o achado' : `Ver os ${visiveis.length} achados`}</a>` : ''}
+${mercadoLivre ? `<p><a href="${esc(mercadoLivre)}" target="_blank" rel="sponsored noopener"><strong>Ver todos os meus achados ↗</strong></a><br><small>Lista oficial do Mercado Livre, atualizada com novas recomendações.</small></p>` : ''}
 </div>
 ${destaques.length ? `<ul class="varal" aria-label="Destaques">${destaques.map(pendurado).join('\n')}</ul>` : ''}
 </section>
