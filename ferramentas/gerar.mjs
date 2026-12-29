@@ -93,7 +93,7 @@ export function gerar({ site, produtos, raiz = RAIZ, saida, previa = false, hoje
   const imagem = (p, prioridade) => {
     if (p.foto) {
       const [l, a] = medidas(readFileSync(join(raiz, 'fotos', p.foto.arquivo)));
-      return `<img src="${url('fotos/' + p.foto.arquivo)}" width="${l}" height="${a}" alt="${esc(p.foto.alt)}" ${prioridade ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>`;
+      return `<img src="${url('fotos/' + p.foto.arquivo)}" width="${l}" height="${a}" alt="${esc(p.foto.alt)}" ${prioridade ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"'}>${p.foto.ilustrativa ? '<span class="foto-pendente">Imagem ilustrativa gerada por IA</span>' : ''}`;
     }
     const arq = join(origem, 'ilustracoes', `${p.ilustracao}.svg`);
     const svg = p.ilustracao && existsSync(arq) ? readFileSync(arq, 'utf8').trim().replace('<svg', '<svg aria-hidden="true"') : '';
@@ -269,7 +269,7 @@ ${catalogo(visiveis, null, 'Todos os achados')}
     if (p.foto) { const [l, a] = medidas(readFileSync(join(raiz, 'fotos', p.foto.arquivo))); img = { url: absoluta('fotos/' + p.foto.arquivo), l, a, alt: p.foto.alt }; }
     const dados = [trilha([['Início', ''], [c.nome, `categoria/${c.id}/`], [p.nome, caminho]])];
     if (v && p.status === 'publicado') dados.push({
-      '@type': 'Product', name: p.nome, description: p.resumo, ...(img && { image: img.url }),
+      '@type': 'Product', name: p.nome, description: p.resumo, ...(img && !p.foto?.ilustrativa && { image: img.url }),
       offers: { '@type': 'Offer', price: v.valor.toFixed(2), priceCurrency: 'BRL', priceValidUntil: v.ate, url: link },
     });
     gravar(caminho + 'index.html', pagina({
@@ -280,6 +280,7 @@ ${catalogo(visiveis, null, 'Todos os achados')}
 <div class="produto-texto">
 <h1>${esc(p.nome)}</h1>
 <p class="resumo">${esc(p.resumo || '')}</p>
+${p.foto?.ilustrativa ? '<p class="data-preco">Imagem ilustrativa gerada por IA. Confira a foto real no anúncio do Mercado Livre.</p>' : ''}
 ${etiqueta(p)}
 ${conferido(p)}
 <div class="produto-acao">${botao(p)}</div>
@@ -311,6 +312,8 @@ ${outros.length ? `<section class="outros"><h2>Outros achados</h2><ul class="gra
 <p>Cada preço mostra o dia em que foi conferido. Depois de ${site.validadePrecoDias} dias ele sai do ar até eu conferir de novo. Vale sempre o valor que aparece no Mercado Livre.</p>
 <h2>Desconto só quando confirmado</h2>
 <p>Um produto só aparece com desconto depois que eu confirmo o preço anterior. Sem confirmação, ele fica sem o aviso.</p>
+<h2>Imagens</h2>
+<p>As imagens identificadas como ilustrativas foram geradas por IA. Consulte a foto real do produto no anúncio oficial.</p>
 <h2>Seus dados</h2>
 <p>O site não usa cookies nem ferramentas de rastreamento. Ao abrir um anúncio, valem as regras de privacidade do Mercado Livre.</p>
 </article>`,
